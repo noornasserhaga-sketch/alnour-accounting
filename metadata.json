@@ -1,0 +1,6 @@
+{
+  "name": "نظام المحاسبة والفواتير قبل الضريبة",
+  "description": "برنامج حسابات متكامل لحساب فواتير وعمولات العملاء قبل الضريبة مع كشوفات شهرية مجمعة بالسيريال واسم الشركة المصدرة وكود بايثون متكامل",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

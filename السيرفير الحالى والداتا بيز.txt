@@ -1,0 +1,14 @@
+سوبا بيز داخل باستخدام جيت هب باستخدام جوجل بايميل
+noornasser hagag
+
+https://supabase.com/dashboard/new
+
+
+Create a new organization
+Organizations are a way to group your projects. Each organization can be configured with different team members and billing settings.
+
+Name
+noornasserhaga-sketch's Org
+What's the name of your company or team? You can change this later.
+
+

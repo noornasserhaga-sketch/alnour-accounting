@@ -1,0 +1,102 @@
+{
+  "name": "alnour-accounting",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start:server": "node server.mjs",
+    "serve": "vite build && node server.mjs",
+    "clean": "node -e \"const fs = require('fs'); ['dist', 'server.js'].forEach(p => fs.existsSync(p) && fs.rmSync(p, {recursive: true, force: true}))\"",
+    "clean:all": "node -e \"const fs = require('fs'); ['dist', 'release', 'server.js'].forEach(p => fs.existsSync(p) && fs.rmSync(p, {recursive: true, force: true}))\"",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test tests/logic.test.mjs tests/ledger2.test.mjs tests/pin.test.mjs tests/xlsx.test.mjs tests/xlsx2.test.mjs tests/new_features.test.mjs tests/server_sync.test.mjs",
+    "start": "electron .",
+    "dist:exe": "vite build && electron-builder --win --x64",
+    "dist:portable": "vite build && electron-builder --win portable --x64",
+    "pack": "vite build && electron-builder --dir --win --x64"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.4.21",
+    "dotenv": "^17.2.3",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.0",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  },
+  "description": "النور للحسابات - نظام المحاسبة والفواتير قبل الضريبة (تطبيق سطح مكتب)",
+  "author": {
+    "name": "Alnour Accounting"
+  },
+  "main": "desktop/main.cjs",
+  "build": {
+    "appId": "com.alnour.accounting",
+    "productName": "النور للحسابات",
+    "copyright": "Alnour Accounting",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Alnour-Accounting-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Alnour Accounting",
+      "installerLanguages": [
+        "en_US"
+      ],
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Alnour-Accounting-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Alnour-Accounting-Portable-${version}.${ext}"
+    }
+  }
+}
