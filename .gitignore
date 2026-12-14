@@ -1,8 +1,8 @@
-node_modules/
-build/
-dist/
-release/
-data/
+/node_modules/
+/build/
+/dist/
+/release/
+/data/
 __pycache__/
 *.db
 coverage/
